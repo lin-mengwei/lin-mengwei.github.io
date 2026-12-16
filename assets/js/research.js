@@ -15,6 +15,18 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   });
 
+  // Arriving at /research#jmp (e.g. from the home page) opens the JMP abstract
+  function openJmpAbstract() {
+    if (location.hash !== "#jmp") return;
+    var jmpCard = document.getElementById("jmp");
+    var abstractEl = jmpCard && jmpCard.querySelector(".abstract-box");
+    if (!abstractEl) return;
+    abstractEl.open = true;
+    jmpCard.scrollIntoView();
+  }
+  openJmpAbstract();
+  window.addEventListener("hashchange", openJmpAbstract);
+
   // Lightbox
   var lightbox = document.getElementById("research-lightbox");
   if (!lightbox) return;
