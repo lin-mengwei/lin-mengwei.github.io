@@ -5,6 +5,38 @@
 #navbar {
   opacity: 0.95;
 
+  // Bulma only whitens is-black menu items from the desktop breakpoint up; on mobile they fall back to dark grey
+  .navbar-menu .navbar-item,
+  .navbar-menu .navbar-link {
+    color: #fff;
+  }
+
+  // Submenu entries sit a shade lighter than the top-level items (hover/active turn them white)
+  .navbar-dropdown .navbar-item {
+    color: rgba(#fff, 0.72);
+  }
+
+  // Mobile: the submenu is collapsed until its parent is tapped (is-active, toggled in navbar.html)
+  @media screen and (max-width: 1023px) {
+    .navbar-dropdown {
+      display: none;
+    }
+
+    .has-dropdown.is-active > .navbar-dropdown {
+      display: block;
+    }
+
+    .navbar-link:not(.is-arrowless)::after {
+      display: block;
+      right: 1.25em;
+      transition: transform 0.2s;
+    }
+
+    .has-dropdown.is-active > .navbar-link:not(.is-arrowless)::after {
+      transform: rotate(135deg);
+    }
+  }
+
   .navbar-burger span:nth-child(2) {
     left: calc(50%);
     width: 8px;

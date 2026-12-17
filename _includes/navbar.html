@@ -34,19 +34,19 @@
                   </a>
 
                   <div class="navbar-dropdown is-right has-background-black">
-                    <a class="navbar-item has-text-white" href="{{site.url}}{{site.baseurl}}/activities">
+                    <a class="navbar-item" href="{{site.url}}{{site.baseurl}}/activities">
                       Activities
                     </a>
 
-                    <a class="navbar-item has-text-white" href="{{site.url}}{{site.baseurl}}/besteps">
+                    <a class="navbar-item" href="{{site.url}}{{site.baseurl}}/besteps">
                       BESTEPS Project
                     </a>
 
-                    <a class="navbar-item has-text-white" href="{{site.url}}{{site.baseurl}}/besteps/guide/" target="_blank">
+                    <a class="navbar-item" href="{{site.url}}{{site.baseurl}}/besteps/guide/" target="_blank">
                       E-Book: The BESTEPS Guide
                     </a>
 
-                    <a class="navbar-item has-text-white" href="{{site.url}}{{site.baseurl}}/popul-trans">
+                    <a class="navbar-item" href="{{site.url}}{{site.baseurl}}/popul-trans">
                       Popularization & Translation
                     </a>
                   </div>
@@ -76,5 +76,15 @@
                 });
             });
         }
+
+        /* On mobile the Public Goods submenu starts collapsed and opens on tap */
+        var $dropdownLinks = document.querySelectorAll('#navbar .has-dropdown > .navbar-link');
+        Array.prototype.forEach.call($dropdownLinks, function ($link) {
+            $link.addEventListener('click', function () {
+                if (window.matchMedia('(max-width: 1023px)').matches) {
+                    $link.parentNode.classList.toggle('is-active');
+                }
+            });
+        });
     });
 </script>
