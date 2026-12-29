@@ -51,6 +51,34 @@ $bp-li-scale: 0.55;
     text-decoration: none;
     &:hover { text-decoration: underline; }
   }
+
+  // Same look as the "NEWS!" badge on the About page
+  .news-badge {
+    background-color: mix($color-primary, #fff, 14%);
+    color: darken($color-primary, 10%);
+    border: 1px solid mix($color-primary, #fff, 35%);
+    padding: 1px 7px;
+    border-radius: 4px;
+    font-size: 0.6rem;
+    font-weight: bold;
+  }
+
+  .news-icon {
+    color: $color-primary;
+    margin-right: 0.15rem;
+  }
+
+  // Side note: set off from the main paragraphs with an indent and a left accent bar
+  .bp-news-note {
+    margin: 0.9rem 0 1.2rem 1rem;
+    padding: 0.5rem 0.9rem;
+    border-left: 3px solid mix($color-primary, #fff, 45%);
+    background: mix($color-primary, #fff, 5%);
+    border-radius: 0 6px 6px 0;
+    font-size: 0.9rem;
+    line-height: 1.6;
+    text-align: left;
+  }
 }
 
 .bp-highlights {
